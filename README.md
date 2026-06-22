@@ -111,6 +111,13 @@ PYTHONPATH=src python3 -m dgx_spark_advisor advise \
      --out real-report.md
    ```
 
+See also:
+
+- `docs/backend-launch.md` for backend launch and benchmark notes.
+- `docs/real-hardware-status.md` for the current sanitized two-node profile
+  status.
+- `docs/github-publish.md` for publishing this repository to GitHub.
+
 ## Non-goals
 
 - It does not schedule live production traffic.
