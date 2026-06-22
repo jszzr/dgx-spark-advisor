@@ -1,0 +1,11 @@
+{
+  "name": "interactive-low-concurrency",
+  "prompt_tokens": 65536,
+  "output_tokens": 512,
+  "concurrency": 1,
+  "requests": 8,
+  "prefix_reuse_ratio": 0.1,
+  "auxiliary_ms": 0,
+  "objective": "latency",
+  "notes": "Single-user long-context workload where TP2 can be worth testing."
+}

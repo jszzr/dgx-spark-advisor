@@ -1,0 +1,9 @@
+{
+  "name": "Llama 3.3 70B Instruct NVFP4",
+  "model_id": "meta-llama/Llama-3.3-70B-Instruct",
+  "parameters_b": 70,
+  "quantization": "nvfp4",
+  "weight_gb": 42,
+  "kv_cache_gb_per_1k_tokens": 0.18,
+  "notes": "Example model spec for local simulation. Replace with measured backend memory data when available."
+}

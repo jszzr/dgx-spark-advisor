@@ -1,0 +1,11 @@
+{
+  "name": "batch-high-concurrency",
+  "prompt_tokens": 4096,
+  "output_tokens": 256,
+  "concurrency": 8,
+  "requests": 64,
+  "prefix_reuse_ratio": 0.0,
+  "auxiliary_ms": 0,
+  "objective": "throughput",
+  "notes": "High-concurrency workload where replicas should often be competitive."
+}

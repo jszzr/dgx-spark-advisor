@@ -1,0 +1,9 @@
+{
+  "name": "Qwen3 235B NVFP4",
+  "model_id": "Qwen/Qwen3-235B-A22B",
+  "parameters_b": 235,
+  "quantization": "nvfp4",
+  "weight_gb": 132,
+  "kv_cache_gb_per_1k_tokens": 0.42,
+  "notes": "Large-model example where two-node tensor parallelism may be required for memory."
+}

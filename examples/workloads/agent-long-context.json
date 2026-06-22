@@ -1,0 +1,11 @@
+{
+  "name": "agent-long-context",
+  "prompt_tokens": 32768,
+  "output_tokens": 1024,
+  "concurrency": 4,
+  "requests": 16,
+  "prefix_reuse_ratio": 0.35,
+  "auxiliary_ms": 600,
+  "objective": "balanced",
+  "notes": "Representative multi-turn agent workload with meaningful prefix reuse and auxiliary work."
+}

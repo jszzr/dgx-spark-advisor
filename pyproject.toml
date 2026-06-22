@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dgx-spark-advisor"
+version = "0.1.0"
+description = "Benchmark and advise TP2 vs two replicas vs hybrid layouts on two-node DGX Spark clusters."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "DGX Spark Advisor contributors"}]
+dependencies = []
+
+[project.scripts]
+dgx-spark-advisor = "dgx_spark_advisor.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

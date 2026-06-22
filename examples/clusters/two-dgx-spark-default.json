@@ -1,0 +1,9 @@
+{
+  "name": "two-dgx-spark-default",
+  "nodes": 2,
+  "memory_gb_per_node": 128,
+  "network_gbps": 200,
+  "network_latency_us": 12,
+  "gpu_name": "DGX Spark integrated Blackwell GPU",
+  "notes": "Default example. Replace with measured profile data for serious decisions."
+}
