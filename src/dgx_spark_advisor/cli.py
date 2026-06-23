@@ -5,10 +5,11 @@ from pathlib import Path
 
 from .advisor import recommend
 from .estimator import simulate
-from .io import load_bundle, load_cluster, load_model, load_workload, write_json
+from .io import load_bundle, load_cluster, load_model, load_workload, read_json, write_json
 from .models import SimulationBundle
 from .openai_bench import benchmark_openai
 from .planner import render_plan
+from .profile_summary import render_summary_markdown, summarize_ssh_profile
 from .profiler import capture_profile, capture_ssh_profiles
 from .report import render_markdown
 
@@ -60,6 +61,15 @@ def _parser() -> argparse.ArgumentParser:
     )
     profile_ssh_parser.add_argument("--out", required=True)
     profile_ssh_parser.set_defaults(func=_profile_ssh)
+
+    summary_parser = subparsers.add_parser(
+        "summarize-profile",
+        help="summarize a profile-ssh JSON artifact",
+    )
+    summary_parser.add_argument("--profile", required=True)
+    summary_parser.add_argument("--json-out")
+    summary_parser.add_argument("--md-out")
+    summary_parser.set_defaults(func=_summarize_profile)
 
     bench_parser = subparsers.add_parser(
         "bench-openai",
@@ -145,6 +155,25 @@ def _profile_ssh(args: argparse.Namespace) -> int:
         ),
     )
     print(f"wrote {args.out}")
+    return 0
+
+
+def _summarize_profile(args: argparse.Namespace) -> int:
+    profile = read_json(args.profile)
+    summary = summarize_ssh_profile(profile)
+    wrote = []
+    if args.json_out:
+        write_json(args.json_out, summary)
+        wrote.append(args.json_out)
+    if args.md_out:
+        output = Path(args.md_out)
+        output.parent.mkdir(parents=True, exist_ok=True)
+        output.write_text(render_summary_markdown(summary), encoding="utf-8")
+        wrote.append(args.md_out)
+    if not wrote:
+        print(render_summary_markdown(summary))
+    else:
+        print("wrote " + ", ".join(wrote))
     return 0
 
 

@@ -28,6 +28,14 @@ PYTHONPATH=src python3 -m dgx_spark_advisor profile-ssh \
   --out outputs/real-hardware/ssh-profiles.json
 ```
 
+Then create a sanitized summary:
+
+```bash
+PYTHONPATH=src python3 -m dgx_spark_advisor summarize-profile \
+  --profile outputs/real-hardware/ssh-profiles.json \
+  --md-out outputs/real-hardware/ssh-profile-summary.md
+```
+
 ## 2. Generate a deployment plan
 
 ```bash

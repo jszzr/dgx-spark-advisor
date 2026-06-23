@@ -20,12 +20,7 @@ gh auth login
 From the repository root:
 
 ```bash
-gh repo create dgx-spark-advisor \
-  --public \
-  --source . \
-  --remote origin \
-  --description "Benchmark and advise TP2 vs replicas vs hybrid layouts on two-node DGX Spark clusters" \
-  --push
+scripts/publish_github.sh dgx-spark-advisor
 ```
 
 ## Repository settings

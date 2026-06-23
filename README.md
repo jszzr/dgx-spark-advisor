@@ -36,6 +36,7 @@ This repository is hardware-ready but hardware-optional:
 - `profile` captures local machine and NVIDIA/InfiniBand command output when
   those tools are present.
 - `profile-ssh` captures read-only profiles from remote Spark nodes over SSH.
+- `summarize-profile` turns raw SSH profile JSON into a sanitized summary.
 - `bench-openai` benchmarks OpenAI-compatible streaming endpoints and appends
   measured results to the advisor schema.
 
@@ -77,6 +78,14 @@ PYTHONPATH=src python3 -m dgx_spark_advisor advise \
    PYTHONPATH=src python3 -m dgx_spark_advisor profile-ssh \
      --hosts spark spark2 \
      --out outputs/real-hardware/ssh-profiles.json
+   ```
+
+   Summarize the profile:
+
+   ```bash
+   PYTHONPATH=src python3 -m dgx_spark_advisor summarize-profile \
+     --profile outputs/real-hardware/ssh-profiles.json \
+     --md-out outputs/real-hardware/ssh-profile-summary.md
    ```
 
 2. Generate a deployment plan:
